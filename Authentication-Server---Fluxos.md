@@ -20,9 +20,9 @@ Ocorre quando uma solicitação é feita sem as informações de identificação
 | Request |                    | Middleware |                    | Service |
 +---------+                    +------------+                    +---------+
      ||                              ||                               \/
-     ||--------------------------->> ||  Header X-ApplicationId       /\
-     ||                              ||  Not Found!
-     ||   Response 401/Unauthorized  ||  
+     ||--------------------------->> |\ Header X-ApplicationId        /\
+     ||                              |/ Not Found!
+     ||    Response 401/Unauthorized ||  
      || <- - - - - - - - - - - - - - ||
      \/                              \/
      /\                              /\
@@ -40,14 +40,14 @@ desativada, ou estar acessando em horário, ou de faixa de ip não permitida, et
 | Request |                    | Middleware |                    | Service |
 +---------+                    +------------+                    +---------+
      ||                              ||                              ||
-     ||--------------------------->> ||  Header X-ApplicationId      ||
-     ||                              ||  is present!                 ||
+     ||--------------------------->> |\ Header X-ApplicationId       ||
+     ||                              |/ is present!                  ||
      ||                              ||                              ||
-     ||                              ||  ApplicationId is valid?     ||
+     ||                              || ApplicationId is valid?      ||
      ||                              || -------------------------->> ||
-     ||                              ||  ApplicationId is not valid  ||
+     ||                              ||   ApplicationId is not valid ||
      ||                              || <- - - - - - - - - - - - - - ||
-     ||   Response 401/Unauthorized  ||                              \/
+     ||    Response 401/Unauthorized ||                              \/
      || <- - - - - - - - - - - - - - ||                              /\
      \/                              \/
      /\                              /\
@@ -62,25 +62,50 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
 | Request |                    | Middleware |                    | Service |
 +---------+                    +------------+                    +---------+
      ||                              ||                              ||
-     ||--------------------------->> ||  Header X-ApplicationId      ||
-     ||                              ||  is present!                 ||
+     ||--------------------------->> |\ Header X-ApplicationId       ||
+     ||                              |/ is present!                  ||
      ||                              ||                              ||
-     ||                              ||  ApplicationId is valid?     ||
+     ||                              || ApplicationId is valid?      ||
      ||                              || -------------------------->> ||
-     ||                              ||  ApplicationId is valid      ||
+     ||                              ||       ApplicationId is valid ||
      ||                              || <- - - - - - - - - - - - - - ||
      ||                              ||                              \/
-     ||                              || Header X-AppSessionId        /\
-     ||                              || Not Found!
-     ||   Response 401/Unauthorized  ||
+     ||                              |\ Header X-AppSessionId        /\
+     ||                              |/ Not Found!
+     ||    Response 401/Unauthorized ||
      || <- - - - - - - - - - - - - - ||
      \/                              \/
      /\                              /\
 ```
 
+### FLUXO.04 - Sessão inválida
 
+Ocorre quando uma solicitação é feita com uma identificação de aplicação válida, porém, com uma identificação de sessão inválida.
 
+> __Nota__: Uma sessão pode ser inválida por não ter sido iniciada ou por estar vencida, ou ter sido invalidada explicitamente por outro processo.
 
-
-
-
+```
++---------+                    +------------+                    +---------+
+| Request |                    | Middleware |                    | Service |
++---------+                    +------------+                    +---------+
+     ||                              ||                              ||
+     ||--------------------------->> |\ Header X-ApplicationId       ||
+     ||                              |/ is present!                  ||
+     ||                              ||                              ||
+     ||                              || ApplicationId is valid?      ||
+     ||                              || -------------------------->> ||
+     ||                              ||       ApplicationId is valid ||
+     ||                              || <- - - - - - - - - - - - - - ||
+     ||                              ||                              ||
+     ||                              |\ Header X-AppSessionId        ||
+     ||                              |/ is present!                  ||
+     ||                              ||                              ||
+     ||                              || AppSessionId is valid?       ||
+     ||                              || -------------------------->> ||
+     ||                              ||    AppSessionId is not valid ||
+     ||                              || <- - - - - - - - - - - - - - ||
+     ||   Response 401/Unauthorized  ||                              \/
+     || <- - - - - - - - - - - - - - ||                              /\
+     \/                              \/
+     /\                              /\
+```
