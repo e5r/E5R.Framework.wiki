@@ -139,7 +139,7 @@ Ocorre quando uma solicitação atende aos pré-requisitos de identificação de
      ||                              ||                              /\                              ||
      ||                              || ==========================================(CREATE)========>> ||
      ||                              ||                                                              ||
-     ||                              || Invoke Request                                               ||
+     ||                              || Invoke Resource                                              ||
      ||                              || ---------------------------------------------------------->> ||
      ||                              ||                                            Resource Response ||
      ||                              || <- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - ||
