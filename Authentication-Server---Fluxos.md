@@ -1,15 +1,17 @@
 [Authentication Server](Authentication-Server)
 
-## Fluxos
+## Notas
 
-### Premissas do servidor
+> Premissas do servidor
 
 * Nega qualquer requisição não autorizada
 * Negocia com Tokens
 * Tokens são distinguidos através de assinaturas
 * Assinatura do token representa seu estágio e validade
 
-### Aplicação não identificada
+## Fluxos para acesso a recursos
+
+### FLUXO.01 - Aplicação não identificada
 
 Ocorre quando uma solicitação é feita sem as informações de identificação de uma aplicação
 
@@ -26,7 +28,7 @@ Ocorre quando uma solicitação é feita sem as informações de identificação
      /\                              /\
 ```
 
-### Aplicação inválida
+### FLUXO.02 - Aplicação inválida
 
 Ocorre quando uma solicitação é feita com uma identificação de aplicação inválida
 
@@ -51,7 +53,30 @@ desativada, ou estar acessando em horário, ou de faixa de ip não permitida, et
      /\                              /\
 ```
 
+### FLUXO.03 - Sessão não identificada
 
+Ocorre quando uma solicitação é feita com uma identificação de aplicação válida, porém, sem uma identificação de sessão.
+
+```
++---------+                    +------------+                    +---------+
+| Request |                    | Middleware |                    | Service |
++---------+                    +------------+                    +---------+
+     ||                              ||                              ||
+     ||--------------------------->> ||  Header X-ApplicationId      ||
+     ||                              ||  is present!                 ||
+     ||                              ||                              ||
+     ||                              ||  ApplicationId is valid?     ||
+     ||                              || -------------------------->> ||
+     ||                              ||  ApplicationId is valid      ||
+     ||                              || <- - - - - - - - - - - - - - ||
+     ||                              ||                              \/
+     ||                              || Header X-AppSessionId        /\
+     ||                              || Not Found!
+     ||   Response 401/Unauthorized  ||
+     || <- - - - - - - - - - - - - - ||
+     \/                              \/
+     /\                              /\
+```
 
 
 
