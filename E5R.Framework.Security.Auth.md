@@ -4,7 +4,7 @@
 
 # Resumo
 
-E5R.Framework.Auth é o componente que gerencia a autenticação e autorização em um aplicativo ASP.NET.
+E5R.Framework.Security.Auth é o componente que gerencia a autenticação e autorização em um aplicativo ASP.NET/5.
 
 ## Ideia
 
@@ -17,21 +17,22 @@ Mas será necessário ainda as peças auxiliares, que são o servidor de autenti
 
 ### Startup.cs
 ```cs
+using E5R.Framework.Security.Auth;
 using Microsoft.AspNet.Builder;
 using Microsoft.Framework.DependencyInjection;
-using E5R.Framework.Auth;
 
 public class Startup
 {
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddE5RAuth();
         services.AddMvc();
+        services.AddE5RAuth();
+        services.ConfigureE5RAuth();
     }
 
     public void Configure(IApplicationBuilder app)
     {
-        app.UseE5RAuth();
+        app.UseErrorPage();
         app.UseMvc();
     }
 }
@@ -39,29 +40,45 @@ public class Startup
 
 ### HomeController.cs
 ```cs
+using E5R.Framework.Security.Auth;
 using Microsoft.AspNet.Mvc;
-using E5R.Framework.Auth;
 
-public class SystemController : Controller
+namespace E5R.Framework.Security.Auth.Web.Controllers
 {
-    [Protection(AccessType.Public)]
-    public IActionResult Login()
-    {}
+    public class HomeController : Controller
+    {
+        [Public]
+        public IActionResult Index()
+        {
+            return View();
+        }
 
-    [Protection(AccessType.Protected)]
-    public IActionResult Logout()
-    {}
+        public string Nothing()
+        {
+            return "Nothing";
+        }
 
-    [Protection(AccessType.Private, new[]{
-        "admin.system.repair",
-        "admin.system.diagnostic",
-        "other.full"})]
-    public IActionResult RestartSystem()
-    {}
+        [Protected]
+        public string ProtectedPage()
+        {
+            return "ProtectedPage";
+        }
 
-    [Protection(AccessType.Private, "admin.adduser")]
-    public IActionResult AddUser()
-    {}
+        [Private(requiredPermissions: new[] {
+           "namespace.sample.permission0",
+           "namespace.sample.permission1"
+         })]
+        public string PrivatePage()
+        {
+            return "PrivatePage";
+        }
+
+        [Private(new[] { "permission1", "permission5", "permission3"})]
+        public string PrivatePageAllowed()
+        {
+            return "PrivatePageAllowed";
+        }
+    }
 }
 ```
 
