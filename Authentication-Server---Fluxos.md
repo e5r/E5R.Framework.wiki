@@ -4,6 +4,7 @@
 
 > Premissas do servidor
 
+* Só atende sob conexão segura (HTTPS)
 * Nega qualquer requisição não autorizada
 * Negocia com Tokens
 * Tokens são distinguidos através de assinaturas
