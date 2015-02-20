@@ -1,5 +1,3 @@
-[Authentication Server](Authentication-Server)
-
 ## Atores
 
 ### App
