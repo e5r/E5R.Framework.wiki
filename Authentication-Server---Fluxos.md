@@ -119,27 +119,32 @@ Ocorre quando uma solicitação atende aos pré-requisitos de identificação de
 +---------+                    +------------+                    +---------+                    +----------+
 | Request |                    | Middleware |                    | Service |                    | Resource |
 +---------+                    +------------+                    +---------+                    +----------+
-     ||                              ||                              ||                              \/
-     ||--------------------------->> |\ Header X-ApplicationId       ||                              /\
-     ||                              |/ is present!                  ||
-     ||                              ||                              ||
-     ||                              || ApplicationId is valid?      ||
-     ||                              || -------------------------->> ||
-     ||                              ||       ApplicationId is valid ||
-     ||                              || <- - - - - - - - - - - - - - ||
-     ||                              ||                              ||
-     ||                              |\ Header X-AppSessionId        ||
-     ||                              |/ is present!                  ||
-     ||                              ||                              ||
-     ||                              || AppSessionId is valid?       ||
-     ||                              || -------------------------->> ||
-     ||                              ||        AppSessionId is valid ||
-     ||                              || <- - - - - - - - - - - - - - ||
-     ||                              ||                              ||
-     ||                              ||                              ||
-     ||                              ||                              ||
-     ||   Response 401/Unauthorized  ||                              \/
-     || <- - - - - - - - - - - - - - ||                              /\
+     ||                              ||                              ||                              ||
+     ||--------------------------->> |\ Header X-ApplicationId       ||                              ||
+     ||                              |/ is present!                  ||                              ||
+     ||                              ||                              ||                              ||
+     ||                              || ApplicationId is valid?      ||                              ||
+     ||                              || -------------------------->> ||                              ||
+     ||                              ||       ApplicationId is valid ||                              ||
+     ||                              || <- - - - - - - - - - - - - - ||                              ||
+     ||                              ||                              ||                              ||
+     ||                              |\ Header X-AppSessionId        ||                              ||
+     ||                              |/ is present!                  ||                              ||
+     ||                              ||                              ||                              ||
+     ||                              || AppSessionId is valid?       ||                              ||
+     ||                              || -------------------------->> ||                              ||
+     ||                              ||        AppSessionId is valid ||                              ||
+     ||                              || <- - - - - - - - - - - - - - ||                              ||
+     ||                              ||                              \/                              ||
+     ||                              ||                              /\                              ||
+     ||                              || ==========================================(CREATE)========>> ||
+     ||                              ||                                                              ||
+     ||                              || Invoke Request                                               ||
+     ||                              || ---------------------------------------------------------->> ||
+     ||                              ||                                            Resource Response ||
+     ||                              || <- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - ||
+     ||              Response 2xx/OK ||                                                              \/
+     || <- - - - - - - - - - - - - - ||                                                              /\
      \/                              \/
      /\                              /\
 ```
