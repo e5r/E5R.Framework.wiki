@@ -15,6 +15,29 @@ interface IApplication
 }
 ```
 
+## AppInstance ??
+
+> Pensar melhor nessa ideia.
+
+```csharp
+interface IApplication
+{
+    GUID Id {get; set;}
+    string Name {get; set;}
+    string Description {get; set;}
+}
+
+interface IApplicationInstance
+{
+    GUID Id {get; set;}
+    bool Active {get; set;}
+    IApplication Application {get; set;}
+    X509Certificate PrivateKey {get; set;}
+    X509Certificate PublicKey {get; set;}   
+}
+```
+
+
 ## User
 
 Representa um usuário único dentro da cadeia de usuários gerenciados pelo servidor. Tem as informações básicas do usuário (id, nome, e senhas para acesso) e as definições de acesso (horários permitidos/negados, localidades permitidas/negadas, quantidade de requisições por minutos, etc).
