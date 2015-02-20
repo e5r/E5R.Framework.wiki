@@ -110,3 +110,33 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
      \/                              \/
      /\                              /\
 ```
+
+### FLUXO.05 - Requisição válida
+
+Ocorre quando uma solicitação atende aos pré-requisitos de identificação de aplicação e sessão válidas. Só assim os recursos são liberados.
+
+```
++---------+                    +------------+                    +---------+
+| Request |                    | Middleware |                    | Service |
++---------+                    +------------+                    +---------+
+     ||                              ||                              ||
+     ||--------------------------->> |\ Header X-ApplicationId       ||
+     ||                              |/ is present!                  ||
+     ||                              ||                              ||
+     ||                              || ApplicationId is valid?      ||
+     ||                              || -------------------------->> ||
+     ||                              ||       ApplicationId is valid ||
+     ||                              || <- - - - - - - - - - - - - - ||
+     ||                              ||                              ||
+     ||                              |\ Header X-AppSessionId        ||
+     ||                              |/ is present!                  ||
+     ||                              ||                              ||
+     ||                              || AppSessionId is valid?       ||
+     ||                              || -------------------------->> ||
+     ||                              ||    AppSessionId is not valid ||
+     ||                              || <- - - - - - - - - - - - - - ||
+     ||   Response 401/Unauthorized  ||                              \/
+     || <- - - - - - - - - - - - - - ||                              /\
+     \/                              \/
+     /\                              /\
+```
