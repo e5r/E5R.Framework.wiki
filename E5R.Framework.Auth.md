@@ -1,3 +1,9 @@
+`Tipo:` Biblioteca
+
+`Propósito:` Implementar os algorítimos básicos para prover o mecanismo de autenticação e autorização entre aplicações
+
+# Resumo
+
 E5R.Framework.Auth é o componente que gerencia a autenticação e autorização em um aplicativo ASP.NET.
 
 ## Ideia
