@@ -1,6 +1,4 @@
-## Atores
-
-### App
+## App
 
 Representa um aplicativo único dentro da cadeia de aplicativos gerenciados pelo servidor, em outros momentos chamados de _sistema_. Tem as informações básicas do aplicativo (nome, descrição, ícone, url, etc) e as definições de acesso (horários permitidos/negados, localidades permitidas/negadas, quantidade de requisições por minutos, etc).
 
@@ -17,7 +15,7 @@ interface IApplication
 }
 ```
 
-### User
+## User
 
 Representa um usuário único dentro da cadeia de usuários gerenciados pelo servidor. Tem as informações básicas do usuário (id, nome, e senhas para acesso) e as definições de acesso (horários permitidos/negados, localidades permitidas/negadas, quantidade de requisições por minutos, etc).
 
