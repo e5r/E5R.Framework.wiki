@@ -3,5 +3,5 @@
 * [Authentication Server](Authentication-Server)
   * [Atores](Authentication-Server---Atores)
   * [Fluxos](Authentication-Server---Fluxos)
-    * [Autenticação](Authentication-Server---Fluxos-de-Autenticacao)
+    * [Negociação](Authentication-Server---Fluxos-de-Negociacao)
     * [Acesso a Recursos](Authentication-Server---Fluxos-de-Acesso-a-Recursos)
