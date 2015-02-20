@@ -1,4 +1,4 @@
-### FLUXO.01 - Aplicação não identificada
+### FLUXO.R1 - Aplicação não identificada
 
 Ocorre quando uma solicitação é feita sem as informações de identificação de uma aplicação
 
@@ -15,7 +15,7 @@ Ocorre quando uma solicitação é feita sem as informações de identificação
      /\                              /\
 ```
 
-### FLUXO.02 - Aplicação inválida
+### FLUXO.R2 - Aplicação inválida
 
 Ocorre quando uma solicitação é feita com uma identificação de aplicação inválida
 
@@ -40,7 +40,7 @@ desativada, ou estar acessando em horário, ou de faixa de ip não permitida, et
      /\                              /\
 ```
 
-### FLUXO.03 - Sessão não identificada
+### FLUXO.R3 - Sessão não identificada
 
 Ocorre quando uma solicitação é feita com uma identificação de aplicação válida, porém, sem uma identificação de sessão.
 
@@ -65,7 +65,7 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
      /\                              /\
 ```
 
-### FLUXO.04 - Sessão inválida
+### FLUXO.R4 - Sessão inválida
 
 Ocorre quando uma solicitação é feita com uma identificação de aplicação válida, porém, com uma identificação de sessão inválida.
 
@@ -97,7 +97,7 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
      /\                              /\
 ```
 
-### FLUXO.05 - Requisição válida
+### FLUXO.R5 - Requisição válida
 
 Ocorre quando uma solicitação atende aos pré-requisitos de identificação de aplicação e sessão válidas. Só assim os recursos são liberados.
 
