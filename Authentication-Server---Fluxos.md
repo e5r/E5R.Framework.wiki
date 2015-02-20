@@ -17,11 +17,11 @@
 Ocorre quando uma solicitação é feita sem as informações de identificação de uma aplicação
 
 ```
-+---------+                    +------------+                    +---------+
-| Request |                    | Middleware |                    | Service |
-+---------+                    +------------+                    +---------+
-     ||                              ||                               \/
-     ||--------------------------->> |\ Header X-ApplicationId        /\
++---------+                    +------------+                    +---------+                    +----------+
+| Request |                    | Middleware |                    | Service |                    | Resource |
++---------+                    +------------+                    +---------+                    +----------+
+     ||                              ||                              \/                              \/
+     ||--------------------------->> |\ Header X-ApplicationId       /\                              /\
      ||                              |/ Not Found!
      ||    Response 401/Unauthorized ||  
      || <- - - - - - - - - - - - - - ||
@@ -37,11 +37,11 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
 desativada, ou estar acessando em horário, ou de faixa de ip não permitida, etc.
 
 ```
-+---------+                    +------------+                    +---------+
-| Request |                    | Middleware |                    | Service |
-+---------+                    +------------+                    +---------+
-     ||                              ||                              ||
-     ||--------------------------->> |\ Header X-ApplicationId       ||
++---------+                    +------------+                    +---------+                    +----------+
+| Request |                    | Middleware |                    | Service |                    | Resource |
++---------+                    +------------+                    +---------+                    +----------+
+     ||                              ||                              ||                              \/
+     ||--------------------------->> |\ Header X-ApplicationId       ||                              /\
      ||                              |/ is present!                  ||
      ||                              ||                              ||
      ||                              || ApplicationId is valid?      ||
@@ -59,11 +59,11 @@ desativada, ou estar acessando em horário, ou de faixa de ip não permitida, et
 Ocorre quando uma solicitação é feita com uma identificação de aplicação válida, porém, sem uma identificação de sessão.
 
 ```
-+---------+                    +------------+                    +---------+
-| Request |                    | Middleware |                    | Service |
-+---------+                    +------------+                    +---------+
-     ||                              ||                              ||
-     ||--------------------------->> |\ Header X-ApplicationId       ||
++---------+                    +------------+                    +---------+                    +----------+
+| Request |                    | Middleware |                    | Service |                    | Resource |
++---------+                    +------------+                    +---------+                    +----------+
+     ||                              ||                              ||                              \/
+     ||--------------------------->> |\ Header X-ApplicationId       ||                              /\
      ||                              |/ is present!                  ||
      ||                              ||                              ||
      ||                              || ApplicationId is valid?      ||
@@ -86,11 +86,11 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
 > __Nota__: Uma sessão pode ser inválida por não ter sido iniciada ou por estar vencida, ou ter sido invalidada explicitamente por outro processo.
 
 ```
-+---------+                    +------------+                    +---------+
-| Request |                    | Middleware |                    | Service |
-+---------+                    +------------+                    +---------+
-     ||                              ||                              ||
-     ||--------------------------->> |\ Header X-ApplicationId       ||
++---------+                    +------------+                    +---------+                    +----------+
+| Request |                    | Middleware |                    | Service |                    | Resource |
++---------+                    +------------+                    +---------+                    +----------+
+     ||                              ||                              ||                              \/
+     ||--------------------------->> |\ Header X-ApplicationId       ||                              /\
      ||                              |/ is present!                  ||
      ||                              ||                              ||
      ||                              || ApplicationId is valid?      ||
@@ -116,11 +116,11 @@ Ocorre quando uma solicitação é feita com uma identificação de aplicação 
 Ocorre quando uma solicitação atende aos pré-requisitos de identificação de aplicação e sessão válidas. Só assim os recursos são liberados.
 
 ```
-+---------+                    +------------+                    +---------+
-| Request |                    | Middleware |                    | Service |
-+---------+                    +------------+                    +---------+
-     ||                              ||                              ||
-     ||--------------------------->> |\ Header X-ApplicationId       ||
++---------+                    +------------+                    +---------+                    +----------+
+| Request |                    | Middleware |                    | Service |                    | Resource |
++---------+                    +------------+                    +---------+                    +----------+
+     ||                              ||                              ||                              \/
+     ||--------------------------->> |\ Header X-ApplicationId       ||                              /\
      ||                              |/ is present!                  ||
      ||                              ||                              ||
      ||                              || ApplicationId is valid?      ||
@@ -133,8 +133,11 @@ Ocorre quando uma solicitação atende aos pré-requisitos de identificação de
      ||                              ||                              ||
      ||                              || AppSessionId is valid?       ||
      ||                              || -------------------------->> ||
-     ||                              ||    AppSessionId is not valid ||
+     ||                              ||        AppSessionId is valid ||
      ||                              || <- - - - - - - - - - - - - - ||
+     ||                              ||                              ||
+     ||                              ||                              ||
+     ||                              ||                              ||
      ||   Response 401/Unauthorized  ||                              \/
      || <- - - - - - - - - - - - - - ||                              /\
      \/                              \/
